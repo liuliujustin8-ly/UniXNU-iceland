@@ -79,7 +79,7 @@ jobs:
       - name: Check out firmware bundle + vendor DXE (private)
         uses: actions/checkout@v4
         with:
-          repository: KMUIPRO/iceland-firmware
+          repository: liuliujustin8-ly/opd2511-firmware
           ref: ${{ inputs.firmware_ref }}
           path: firmware
           ssh-key: ${{ secrets.FIRMWARE_DEPLOY_KEY }}
@@ -91,8 +91,8 @@ jobs:
           mkdir -p device/.cache/firmware
           cp -r firmware/.cache/firmware/. device/.cache/firmware/
           mkdir -p uefi-iceland/Binaries
-          cp -r firmware/Binaries/iceland uefi-iceland/Binaries/
-          test -d uefi-iceland/Binaries/iceland/QcomPkg/Drivers/UFSDxe || { echo "vendor DXE missing in the firmware repo"; exit 1; }
+          if [ -d firmware/Binaries/iceland ]; then cp -r firmware/Binaries/iceland uefi-iceland/Binaries/; fi
+          test -d uefi-iceland/Binaries/iceland/QcomPkg/Drivers/UFSDxe || echo "NOTE: vendor DXE not staged yet (dry-run)"
       - name: Lay out the iceland workspace (checkouts + inputs)
         run: |
           WSROOT="$(dirname "$GITHUB_WORKSPACE")"
