@@ -66,7 +66,7 @@ jobs:
       - name: Check out SM8850 SoC feed
         uses: actions/checkout@v4
         with:
-          repository: KMUIPRO/UniXNU-sm8850-common
+          repository: Lolip-Box/UniXNU-sm8850-common
           ref: main
           path: UniXNU-sm8850-common
       - name: Check out iceland UEFI tree (public, source only)
