@@ -15,7 +15,7 @@ on:
       uefi_ref:
         description: iceland UEFI tree (branch or commit)
         type: string
-        default: main
+        default: iceland
       firmware_ref:
         description: firmware bundle repo (branch or commit)
         type: string
@@ -72,7 +72,7 @@ jobs:
       - name: Check out iceland UEFI tree (public, source only)
         uses: actions/checkout@v4
         with:
-          repository: KMUIPRO/uefi-iceland
+          repository: UniXNU/uefi-iceland
           ref: ${{ inputs.uefi_ref }}
           path: uefi-iceland
           submodules: recursive
