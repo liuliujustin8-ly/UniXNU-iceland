@@ -80,7 +80,7 @@ submodules = []
 # console but no longer dead-loops. Round 32 froze at TzDxeLA's ASSERT after the vendor
 # SCM driver failed (fastboot boot runs our firmware after the stock UEFI already
 # initialised the secure world).
-patches = ["Resources/Patches/iceland-assert-no-halt.patch"]
+patches = []
 packages = [
   "{uefi}",
   "{uefi}/Platforms/OnePlus",
